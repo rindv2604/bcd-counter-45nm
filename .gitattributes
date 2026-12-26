@@ -1,0 +1,7 @@
+* text=auto eol=lf
+virtuoso/BCD_CMOS/** -text
+*.png binary
+*.gz binary
+*.oa binary
+*.dm binary
+*.sdb binary

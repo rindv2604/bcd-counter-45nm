@@ -1,0 +1,85 @@
+errset(
+let((base p1 p2 p3 p4 win d_p d_f clk_p q_p q_f outdir
+     t_clk t_dp t_df t_qp t_qf)
+  base = "/home/rindv/simulation/BCD_CMOS/tb_dff/maestro_hold_demo/results/maestro/Interactive.0"
+  outdir = "/tmp/p22_phaseB_new"
+  sh(sprintf(nil "mkdir -p %s" outdir))
+
+  ;; ========== 1) HOLD D-RISE (0->1 while latching Q=0, Q falls 1->0) ==========
+  p1 = strcat(base "/1/Hold_Drise/psf")
+  p2 = strcat(base "/2/Hold_Drise/psf")
+  openResults(p1) selectResult('tran)
+  d_p = v("/D")  clk_p = v("/clk")  q_p = v("/Q")
+  openResults(p2) selectResult('tran)
+  d_f = v("/D")  q_f = v("/Q")
+
+  t_clk = cross(clip(clk_p 11.9e-9 12.1e-9) 0.5 1 "rising")
+  t_dp  = cross(clip(d_p   11.8e-9 12.2e-9) 0.5 1 "rising")
+  t_df  = cross(clip(d_f   11.8e-9 12.2e-9) 0.5 1 "rising")
+  t_qp  = cross(clip(q_p   11.98e-9 15.5e-9) 0.5 1 "falling")
+  t_qf  = cross(clip(q_f   11.98e-9 15.5e-9) 0.5 1 "falling")
+
+  ;; Panel 1A: Zoomed D-rise vs CLK around 12 ns
+  win = awvCreatePlotWindow()
+  awvPlotWaveform(win list(clk_p d_p d_f) ?expr list("clk (12.0005 ns)" "D PASS (t_hold = -6.50 ps)" "D FAIL (t_hold = -9.28 ps)") ?color list("y2" "y4" "y1") ?lineStyle list("solid" "solid" "dashed") ?lineThickness list("thick" "thick" "thick"))
+  awvSetXLimit(win list(11.984e-9 12.008e-9))
+  awvSetYLimit(win 1 list(-0.08 1.12))
+  awvPlaceYMarker(win 0.5)
+  awvPlaceXMarker(win t_df)
+  awvPlaceXMarker(win t_dp)
+  awvPlaceXMarker(win t_clk)
+  saveGraphImage(?window win ?fileName strcat(outdir "/dr_left.png") ?width 960 ?height 660 ?units "pixel" ?exactCopy t)
+  awvCloseWindow(win)
+
+  ;; Panel 1B: Q falling response (PASS 107.35 ps vs FAIL 159.77 ps > 108.08 ps)
+  win = awvCreatePlotWindow()
+  awvPlotWaveform(win list(clk_p q_p q_f) ?expr list("clk (12.0005 ns)" "Q PASS (tCQ=107.35 ps <= 108.08 ps)" "Q FAIL (tCQ=159.77 ps > 108.08 ps)") ?color list("y2" "y4" "y1") ?lineStyle list("solid" "solid" "dashed") ?lineThickness list("thick" "thick" "thick"))
+  awvSetXLimit(win list(11.98e-9 12.24e-9))
+  awvSetYLimit(win 1 list(-0.08 1.12))
+  awvPlaceYMarker(win 0.5)
+  awvPlaceXMarker(win t_clk)
+  awvPlaceXMarker(win t_qp)
+  awvPlaceXMarker(win t_qf)
+  saveGraphImage(?window win ?fileName strcat(outdir "/dr_right.png") ?width 960 ?height 660 ?units "pixel" ?exactCopy t)
+  awvCloseWindow(win)
+
+  ;; ========== 2) HOLD D-FALL (1->0 while latching Q=1, Q rises 0->1) ==========
+  p3 = strcat(base "/3/Hold_Dfall/psf")
+  p4 = strcat(base "/4/Hold_Dfall/psf")
+  openResults(p3) selectResult('tran)
+  d_p = v("/D")  clk_p = v("/clk")  q_p = v("/Q")
+  openResults(p4) selectResult('tran)
+  d_f = v("/D")  q_f = v("/Q")
+
+  t_clk = cross(clip(clk_p 11.9e-9 12.1e-9) 0.5 1 "rising")
+  t_dp  = cross(clip(d_p   11.8e-9 12.2e-9) 0.5 1 "falling")
+  t_df  = cross(clip(d_f   11.8e-9 12.2e-9) 0.5 1 "falling")
+  t_qp  = cross(clip(q_p   11.98e-9 15.5e-9) 0.5 1 "rising")
+  t_qf  = cross(clip(q_f   11.98e-9 15.5e-9) 0.5 1 "rising")
+
+  ;; Panel 2A: Zoomed D-fall vs CLK around 12 ns
+  win = awvCreatePlotWindow()
+  awvPlotWaveform(win list(clk_p d_p d_f) ?expr list("clk (12.0005 ns)" "D PASS (t_hold = -0.20 ps)" "D FAIL (t_hold = -2.69 ps)") ?color list("y2" "y4" "y1") ?lineStyle list("solid" "solid" "dashed") ?lineThickness list("thick" "thick" "thick"))
+  awvSetXLimit(win list(11.992e-9 12.006e-9))
+  awvSetYLimit(win 1 list(-0.08 1.12))
+  awvPlaceYMarker(win 0.5)
+  awvPlaceXMarker(win t_df)
+  awvPlaceXMarker(win t_dp)
+  awvPlaceXMarker(win t_clk)
+  saveGraphImage(?window win ?fileName strcat(outdir "/df_left.png") ?width 960 ?height 660 ?units "pixel" ?exactCopy t)
+  awvCloseWindow(win)
+
+  ;; Panel 2B: Q rising response (PASS 82.72 ps vs FAIL 101.13 ps > 83.86 ps)
+  win = awvCreatePlotWindow()
+  awvPlotWaveform(win list(clk_p q_p q_f) ?expr list("clk (12.0005 ns)" "Q PASS (tCQ=82.72 ps <= 83.86 ps)" "Q FAIL (tCQ=101.13 ps > 83.86 ps)") ?color list("y2" "y4" "y1") ?lineStyle list("solid" "solid" "dashed") ?lineThickness list("thick" "thick" "thick"))
+  awvSetXLimit(win list(11.98e-9 12.16e-9))
+  awvSetYLimit(win 1 list(-0.08 1.12))
+  awvPlaceYMarker(win 0.5)
+  awvPlaceXMarker(win t_clk)
+  awvPlaceXMarker(win t_qp)
+  awvPlaceXMarker(win t_qf)
+  saveGraphImage(?window win ?fileName strcat(outdir "/df_right.png") ?width 960 ?height 660 ?units "pixel" ?exactCopy t)
+  awvCloseWindow(win)
+) t)
+printf("VIVA_EXPORT_DONE\n")
+exit(0)

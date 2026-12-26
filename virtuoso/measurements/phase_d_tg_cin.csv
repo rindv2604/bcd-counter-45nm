@@ -1,0 +1,5 @@
+test,bias_V,cin_fF_at_1MHz
+tb_le_inv,0,0.27841083
+tb_le_inv,1,0.22111317
+tb_le_inv_tg,0,0.27841084
+tb_le_inv_tg,1,0.22111317

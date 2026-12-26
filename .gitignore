@@ -1,0 +1,15 @@
+*.cdslck*
+*.log
+*.log.*
+*.vvp
+/bcd_counter.vcd
+/innovus/genus_out/
+/innovus/innovus_out/
+/innovus/counter_design_database_45nm/
+/innovus/fv/
+/innovus/timingReports/
+.cadence/
+innovus.cmd*
+genus.cmd*
+/virtuoso/BCD_CMOS/*/*/results/
+/virtuoso/BCD_CMOS/*/*/history/

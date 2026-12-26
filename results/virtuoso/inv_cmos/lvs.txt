@@ -1,0 +1,4 @@
+INFO:    Command Line Options: -lvs -top_cell inv_cmos -log_dir LOGS -source_top_cell inv_cmos -spice $VIRTUOSO_WORK/lvs_run_inv/inv_cmos.spi -qrc_data -control $VIRTUOSO_WORK/lvs_run_inv/pegasuslvsctl -ui_data -gdb_data $VIRTUOSO_WORK/lvs_run_inv/.technology.rul
+      # Comparison Run Result  : MATCH                       #
+         # Extraction Run Summary : Clean        #
+Pegasus finished normally. 2026-12-10 13:03:20

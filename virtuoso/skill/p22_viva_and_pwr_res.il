@@ -1,0 +1,96 @@
+errset(
+let((base p1 p2 p3 p4 win d_p d_f clk_p q_p q_f outdir
+     t_clk t_dp t_df t_qp t_qf)
+  base = "/home/rindv/simulation/BCD_CMOS/tb_dff/maestro_hold_demo/results/maestro/Interactive.0"
+  outdir = "/tmp/p22_phaseB_new"
+  sh(sprintf(nil "mkdir -p %s" outdir))
+
+  ;; ========== 1) HOLD D-RISE ==========
+  p1 = strcat(base "/1/Hold_Drise/psf")
+  p2 = strcat(base "/2/Hold_Drise/psf")
+  openResults(p1) selectResult('tran)
+  d_p = v("/D")  clk_p = v("/clk")  q_p = v("/Q")
+  openResults(p2) selectResult('tran)
+  d_f = v("/D")  q_f = v("/Q")
+
+  t_clk = cross(clip(clk_p 11.9e-9 12.1e-9) 0.5 1 "rising")
+  t_dp  = cross(clip(d_p   11.8e-9 12.2e-9) 0.5 1 "rising")
+  t_df  = cross(clip(d_f   11.8e-9 12.2e-9) 0.5 1 "rising")
+  t_qp  = cross(clip(q_p   11.98e-9 15.5e-9) 0.5 1 "falling")
+  t_qf  = cross(clip(q_f   11.98e-9 15.5e-9) 0.5 1 "falling")
+
+  win = awvCreatePlotWindow()
+  awvPlotWaveform(win list(clk_p d_p d_f) ?expr list("clk (12 ns)" "D PASS (-6.50p)" "D FAIL (-9.28p)") ?color list("y2" "y4" "y1") ?lineStyle list("solid" "solid" "dashed") ?lineThickness list("thick" "thick" "thick"))
+  awvSetXLimit(win list(11.984e-9 12.008e-9))
+  awvSetYLimit(win 1 list(-0.08 1.12))
+  awvPlaceYMarker(win 0.5)
+  awvPlaceXMarker(win t_df)
+  awvPlaceXMarker(win t_dp)
+  awvPlaceXMarker(win t_clk)
+  saveGraphImage(?window win ?fileName strcat(outdir "/dr_left.png") ?width 960 ?height 660 ?units "pixel" ?exactCopy t)
+  awvCloseWindow(win)
+
+  win = awvCreatePlotWindow()
+  awvPlotWaveform(win list(clk_p q_p q_f) ?expr list("clk (12 ns)" "Q PASS (107.4p)" "Q FAIL (159.8p)") ?color list("y2" "y4" "y1") ?lineStyle list("solid" "solid" "dashed") ?lineThickness list("thick" "thick" "thick"))
+  awvSetXLimit(win list(11.98e-9 12.24e-9))
+  awvSetYLimit(win 1 list(-0.08 1.12))
+  awvPlaceYMarker(win 0.5)
+  awvPlaceXMarker(win t_clk)
+  awvPlaceXMarker(win t_qp)
+  awvPlaceXMarker(win t_qf)
+  saveGraphImage(?window win ?fileName strcat(outdir "/dr_right.png") ?width 960 ?height 660 ?units "pixel" ?exactCopy t)
+  awvCloseWindow(win)
+
+  ;; ========== 2) HOLD D-FALL ==========
+  p3 = strcat(base "/3/Hold_Dfall/psf")
+  p4 = strcat(base "/4/Hold_Dfall/psf")
+  openResults(p3) selectResult('tran)
+  d_p = v("/D")  clk_p = v("/clk")  q_p = v("/Q")
+  openResults(p4) selectResult('tran)
+  d_f = v("/D")  q_f = v("/Q")
+
+  t_clk = cross(clip(clk_p 11.9e-9 12.1e-9) 0.5 1 "rising")
+  t_dp  = cross(clip(d_p   11.8e-9 12.2e-9) 0.5 1 "falling")
+  t_df  = cross(clip(d_f   11.8e-9 12.2e-9) 0.5 1 "falling")
+  t_qp  = cross(clip(q_p   11.98e-9 15.5e-9) 0.5 1 "rising")
+  t_qf  = cross(clip(q_f   11.98e-9 15.5e-9) 0.5 1 "rising")
+
+  win = awvCreatePlotWindow()
+  awvPlotWaveform(win list(clk_p d_p d_f) ?expr list("clk (12 ns)" "D PASS (-0.20p)" "D FAIL (-2.69p)") ?color list("y2" "y4" "y1") ?lineStyle list("solid" "solid" "dashed") ?lineThickness list("thick" "thick" "thick"))
+  awvSetXLimit(win list(11.992e-9 12.006e-9))
+  awvSetYLimit(win 1 list(-0.08 1.12))
+  awvPlaceYMarker(win 0.5)
+  awvPlaceXMarker(win t_df)
+  awvPlaceXMarker(win t_dp)
+  awvPlaceXMarker(win t_clk)
+  saveGraphImage(?window win ?fileName strcat(outdir "/df_left.png") ?width 960 ?height 660 ?units "pixel" ?exactCopy t)
+  awvCloseWindow(win)
+
+  win = awvCreatePlotWindow()
+  awvPlotWaveform(win list(clk_p q_p q_f) ?expr list("clk (12 ns)" "Q PASS (82.72p)" "Q FAIL (101.1p)") ?color list("y2" "y4" "y1") ?lineStyle list("solid" "solid" "dashed") ?lineThickness list("thick" "thick" "thick"))
+  awvSetXLimit(win list(11.98e-9 12.16e-9))
+  awvSetYLimit(win 1 list(-0.08 1.12))
+  awvPlaceYMarker(win 0.5)
+  awvPlaceXMarker(win t_clk)
+  awvPlaceXMarker(win t_qp)
+  awvPlaceXMarker(win t_qf)
+  saveGraphImage(?window win ?fileName strcat(outdir "/df_right.png") ?width 960 ?height 660 ?units "pixel" ?exactCopy t)
+  awvCloseWindow(win)
+) t)
+
+;; ========== 3) Open maestro_pwr_demo & display Interactive.0 Results via SKILL ==========
+errset(
+let((win sess)
+  win = deOpenCellView("BCD_CMOS" "tb_dff" "maestro_pwr_demo" "maestro" nil "r")
+  hiResizeWindow(win list(0:0 1910:1000))
+  sess = axlGetWindowSession(win)
+  printf("AXL_SESS=%L\n" sess)
+  when(sess
+    errset(axlViewHistoryResults(sess "Interactive.0") t)
+  )
+  ipcSleep(4)
+  sh("DISPLAY=:11 xwininfo -root -tree | grep -i maestro_pwr_demo | head -n 1 | awk '{print $1}' > /tmp/p22_wid.txt")
+  sh("WID=$(cat /tmp/p22_wid.txt); [ -n \"$WID\" ] && DISPLAY=:11 import -window $WID -frame /tmp/p22_phaseB_new/pwr_res_raw.png")
+) t)
+printf("ALL_GUI_DONE\n")
+exit(0)

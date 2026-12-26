@@ -1,0 +1,5 @@
+test,bias_V,cin_fF_at_1MHz,ac_input_V
+tb_le_static_slave,0,0.32482314,1.000000
+tb_le_static_slave,1,0.32927816,1.000000
+tb_le_ptl_slave,0,0.27841083,1.000000
+tb_le_ptl_slave,1,0.22111319,1.000000

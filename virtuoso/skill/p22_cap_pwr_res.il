@@ -1,0 +1,33 @@
+procedure(p22CapturePwrGUI()
+  let((win sess sdb h cwin)
+    win = deOpenCellView("BCD_CMOS" "tb_dff" "maestro_pwr_demo" "maestro" nil "r")
+    hiResizeWindow(win list(0:0 1910:1000))
+    sess = axlGetWindowSession(win)
+    sdb = axlGetMainSetupDB(sess)
+    h = axlGetHistoryEntry(sdb "Interactive.0")
+    printf("HIST_HANDLE=%L\n" h)
+    when(h
+      axlViewHistoryResults(sess h)
+    )
+    hiFlush()
+    ipcSleep(3)
+    sh("WID=$(DISPLAY=:11 xwininfo -root -tree | grep -i maestro_pwr_demo | head -n 1 | awk '{print $1}'); echo RES_WID=$WID; [ -n \"$WID\" ] && DISPLAY=:11 import -window $WID -frame /tmp/p22_phaseB_new/pwr_res_raw.png")
+
+    ;; Open Calculator with Pavg expression
+    errset(
+      progn(
+        cwin = awvOpenCalculator()
+        hiFlush()
+        ipcSleep(2)
+        errset(calCalcInput('clear) t)
+        errset(awvSetCalculatorBuffer("-1.0 * average(clip(IT(\"/V1/PLUS\") 1e-6 5e-6))") t)
+        errset(calSetBuffer("-1.0 * average(clip(IT(\"/V1/PLUS\") 1e-6 5e-6))") t)
+        hiFlush()
+        ipcSleep(2)
+        sh("CWID=$(DISPLAY=:11 xwininfo -root -tree | grep -i Calculator | head -n 1 | awk '{print $1}'); echo CALC_WID=$CWID; [ -n \"$CWID\" ] && DISPLAY=:11 import -window $CWID -frame /tmp/p22_phaseB_new/pwr_calc_raw.png")
+      ) t)
+    printf("PWR_CAP_DONE\n")
+    exit(0)
+  )
+)
+hiEnqueueCmd("p22CapturePwrGUI()")
