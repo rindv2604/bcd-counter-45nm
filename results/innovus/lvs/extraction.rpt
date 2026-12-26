@@ -1,0 +1,28 @@
+                     *****************************************************
+                     **                                                 **
+                     **                L V S  R E P O R T               **
+                     **                                                 **
+                     *****************************************************
+
+
+Report File Name         : $PROJECT/signoff_AbLMF9Aj/after/bcd_counter.lvsrpt
+ERC Summary File         : $PROJECT/signoff_AbLMF9Aj/after/result.sum
+LVS Comparison Report    : $PROJECT/signoff_AbLMF9Aj/after/bcd_counter.lvsrpt.cls
+LVS Softchk Report       : bcd_counter.softchk
+Layout Name              : $PROJECT/signoff_AbLMF9Aj/bcd_counter.gds ("bcd_counter")
+User Name                : user
+Creation Time            : Fri Dec 25 21:48:02 2026
+Current directory        : $PROJECT/signoff_AbLMF9Aj/after
+Pegasus version          : 26.10-p012
+
+
+                     *****************************************************
+                     **                                                 **
+                     **            D E V E X T  R E P O R T             **
+                     **                                                 **
+                     *****************************************************
+
+
+    LVS_SOFTCHK psubstrate -TYPE CONTACT   Total Result        0 (       0)
+    LVS_SOFTCHK nwell_conn -TYPE CONTACT   Total Result        0 (       0)
+    LVS_SOFTCHK Nburied -TYPE CONTACT   Total Result        0 (       0)

@@ -29,7 +29,7 @@ The counter advances from 0 through 9 on rising clock edges. Its four state bits
 
 The routed counter uses two `DFFHQX1` and two `DFFQXL` library cells. The custom flip-flops have their own schematics, layouts and measurements. Their delay figures apply to the cell testbench.
 
-> **Verification scope** — The four custom cells below passed Pegasus DRC and LVS. The standard-cell counter passed Innovus routing DRC and connectivity. Its archived Pegasus LVS comparison reports a [connectivity mismatch](results/innovus/lvs/bcd_counter.rep.cls).
+> **Verification scope** — The four custom cells below passed Pegasus DRC and LVS. The standard-cell counter passed Innovus routing DRC and connectivity. The merged counter layout also passed [Pegasus LVS](results/innovus/lvs/bcd_counter.rep.cls) and [DRC](results/innovus/lvs/merged_drc.sum).
 
 ## RTL and functional verification
 
@@ -154,7 +154,28 @@ Pegasus ran 562 DRC checks on each listed layout. Each report link opens the cor
 |:--:|:--:|
 | ![Zero routing violations](docs/images/drc.png) | ![Connectivity check](docs/images/connectivity.png) |
 
-The [routing DRC report](results/innovus/06_route_drc.rpt) and [connectivity report](results/innovus/06_route_all.conn.rpt) cover the Innovus database. The separate [Pegasus comparison](results/innovus/lvs/bcd_counter.rep.cls) flags connectivity mismatches involving VDD and VSS. The counter remains open for LVS closure. The archived [design-only GDSII](results/innovus/lvs/bcd_counter_design_only.gds.gz) retains the top and via structures. Reconstructing the merged layout requires the local standard-cell GDS library.
+The [routing DRC report](results/innovus/06_route_drc.rpt) and [connectivity report](results/innovus/06_route_all.conn.rpt) cover the Innovus database. Pegasus 26.10-p012 verified the merged GDSII independently.
+
+#### Restoring VDD and VSS connectivity
+
+The routed DEF uses Metal10 and Metal11 for the power grid. The old stream-out map stopped at Metal9, leaving both supplies open in GDSII. Re-exporting the same checkpoint restored the four missing layers. A geometry comparison confirmed that all other layers were unchanged.
+
+| Layer | GDS layer / datatype | Shapes restored |
+|:--|:--|--:|
+| Via9 | 151/0 | 24 |
+| Metal10 | 152/0 | 40 |
+| Via10 | 161/0 | 48 |
+| Metal11 | 162/0 | 20 |
+
+Both comparisons used the same reference Verilog, cell CDL and GPDK045 LVS deck.
+
+| Check | Original export | Corrected export |
+|:--|:--|:--|
+| Pegasus LVS | [MISMATCH](results/innovus/lvs/before.cls) | [MATCH](results/innovus/lvs/bcd_counter.rep.cls) |
+| Layout / schematic nets | 44 / 42 | 42 / 42 |
+| Substrate soft checks | 1 conflict | [0 conflicts](results/innovus/lvs/extraction.rpt) |
+
+The corrected layout matches all six pins and 154 initial devices. [Pegasus DRC](results/innovus/lvs/merged_drc.sum) reported zero violations across 562 checks. The [design-only GDSII](results/innovus/lvs/bcd_counter_design_only.gds.gz) contains the top and via structures. The merged file on Rocky includes local standard-cell geometry and has SHA-256 `b5ee70b08da40337bddc2e45c819f3a31c53c8740a7b96294dbd16945d58f30b`.
 
 ---
 
@@ -207,6 +228,25 @@ innovus -legacy_ui -files scripts/innovus_gpdk045_3rows.tcl
 
 The flow writes new results under `genus_out/` and `innovus_out/`. The archived results below come from the three-row implementation. PDK files, vendor standard-cell libraries and tool installations are supplied locally.
 
+### Eleven-metal stream-out and Pegasus verification
+
+From `innovus/`, select a routed checkpoint and set `PDK_DIR` to the parent of `gpdk045_v_6_0` and `gsclib045_svt_v4.8`. The [export script](innovus/scripts/export_11m.tcl) extends the nine-metal map in a fresh run directory. The [LVS script](innovus/scripts/run_lvs.sh) checks for MATCH.
+
+```bash
+export PDK_DIR=/path/to/pdk45
+export ROUTE_ENC=/absolute/path/to/06_route.enc
+scripts_dir="$PWD/scripts"
+run_dir=$(mktemp -d "$PWD/innovus_out/signoff.XXXXXXXX") || exit 1
+cd "$run_dir" || exit 1
+innovus -no_gui -init "$scripts_dir/export_11m.tcl"
+bash "$scripts_dir/run_lvs.sh" bcd_counter.gds bcd_counter.v lvs
+mkdir drc && cd drc || exit 1
+pegasus -drc -run_dir . -ui_data -gds "$run_dir/bcd_counter.gds" \
+  -top_cell bcd_counter "$PDK_DIR/gpdk045_v_6_0/pvs/pvlDRC.rul"
+```
+
+The [exported netlist](results/innovus/lvs/bcd_counter.v) has the same module body as the original LVS reference. Report paths are abbreviated for portability.
+
 ## Repository structure
 
 ```text
@@ -240,4 +280,5 @@ bcd-counter-45nm/
 | Baseline and optimized DFF RC extraction | ✅ Completed |
 | Counter setup and hold at 100 MHz | ✅ PASS |
 | Innovus routing DRC and connectivity | ✅ PASS |
-| Counter Pegasus LVS | ⚠️ MISMATCH — supply connectivity unresolved |
+| Counter Pegasus LVS | ✅ [MATCH](results/innovus/lvs/bcd_counter.rep.cls) |
+| Counter Pegasus DRC on merged GDSII | ✅ [0 violations across 562 checks](results/innovus/lvs/merged_drc.sum) |

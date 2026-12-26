@@ -1,58 +1,39 @@
 ##############################################################################################################
-#####  
+#####
 #####                                       Pegasus LVS COMPARISON
-#####  
-#####  Version                       :   23.10-p015
-#####  NVN Run Start                 :   Tue Dec  8 15:54:38 2026
-#####  ERC Summary File              :   bcd_counter.sum
-#####  Extraction Report File        :   bcd_counter.rep
-#####  Comparison Report File        :   bcd_counter.rep.cls
+#####
+#####  Version                       :   26.10-p012
+#####  NVN Run Start                 :   Fri Dec 25 21:48:18 2026
+#####  Comparison Report File        :   bcd_counter.lvsrpt.cls
 #####  Top Cell                      :   bcd_counter  <vs>  bcd_counter
-#####  
-#####                                :      @     @
-#####                                :       @   @ 
-#####                                :        @ @  
-#####  Run Result                    :     MISMATCH
-#####                                :        @ @  
-#####                                :       @   @ 
-#####                                :      @     @
-#####  
-#####  Run Summary                   :   [ERROR] Extraction Errors (refer to Extraction Report File)
-#####                                :   [ERROR] Connectivity Mismatches
-#####                                :   [INFO]  ERC Results: Empty
-#####  
-#####  Layout Design                 :   $PROJECT/pegasus_lvs_bcd/bcd_counter.gds.gz (gdsii)
-#####  Layout File                   :   $PROJECT/pegasus_lvs_bcd/bcd_counter.spi (cdl)
+#####
+#####  Run Result                    :   MATCH
+#####
+#####  Layout Design                 :   $PROJECT/signoff_AbLMF9Aj/bcd_counter.gds (GDSII)
+#####  Layout File                   :   $PROJECT/signoff_AbLMF9Aj/after/svdb/bcd_counter.net (cdl)
+#####  Schematic File                :   $PDK_DIR/gsclib045_svt_v4.8/gsclib045/cdl/gsclib045.cdl (cdl)
 #####  Schematic File                :   $PROJECT/pegasus_lvs_bcd/bcd_counter.v (verilog)
-#####  Schematic File                :   /home/user/sitq23ce/LIBS/LIBS/gsclib045/cdl/gsclib045.cdl (cdl)
-#####  Rules File                    :   $PROJECT/pegasus_lvs_bcd/.technology.rul
-#####  Pin Swap File                 :   bcd_counter.rep.cps
-#####  
-#####  Extraction CPU Time           :   0h 0m 2s - (2s)
-#####  Extraction Exec Time          :   0h 0m 4s - (4s)
-#####  Extraction Peak Memory Usage  :   39.00MB
-#####  NVN CPU Time                  :   0h 0m 1s - (1s)                 
-#####  NVN Exec Time                 :   0h 0m 3s - (3s)                 
-#####  NVN Peak Memory Usage         :   321.03MB
-#####  LVS Total CPU Time            :   0h 0m 3s - (3s)                 
-#####  LVS Total Exec Time           :   0h 0m 7s - (7s)                 
-#####  LVS Total Peak Memory Usage   :   321.03MB
-#####  
+#####  Rules File                    :   $PDK_DIR/gpdk045_v_6_0/pvs/pvlLVS.rul
+#####
+#####  NVN CPU Time                  :   0h 0m 6s - (6s)
+#####  NVN Exec Time                 :   0h 0m 6s - (6s)
+#####  NVN Peak Memory Usage         :   341.25MB
+#####
 ##############################################################################################################
 
 
 ##############################################################################################################
 #
-#                                            CELL MATCH STATISTICS                                            
+#                                            CELL MATCH STATISTICS
 #
 ##############################################################################################################
 
 Cell Statistic Descriptions                  | Count
 ---------------------------------------------+----------
-Cells matched                                |         0
+Cells matched                                |         1
 Cells expanded                               |         0
 Cells not run                                |         0
-Cells which mismatch                         |         1
+Cells which mismatch                         |         0
 ---------------------------------------------+----------
 Total                                        |         1
 
@@ -66,19 +47,19 @@ Cells that have been blackboxed              |         0
 
 ##############################################################################################################
 #
-#                                             CELL MATCH SUMMARY                                              
+#                                             CELL MATCH SUMMARY
 #
 ##############################################################################################################
 
-                |     Initial Pins     |     Compare Pins     |              | 
-Cell            |   lay    :    sch    |   lay    :    sch    | Status       | Detail
-----------------+----------+-----------+----------+-----------+--------------+-----------
-bcd_counter     |        6 :         6 |        6 :         6 | mismatch     | 
+                |     Initial Pins     |     Compare Pins     |            |
+Cell            |   lay    :    sch    |   lay    :    sch    | Status     | Detail
+----------------+----------+-----------+----------+-----------+------------+-----------
+bcd_counter     |        6 :         6 |        6 :         6 | match      |
 
 
 ##############################################################################################################
 #
-#                                                  LVS RULES                                                  
+#                                                  LVS RULES
 #
 ##############################################################################################################
 
@@ -86,27 +67,30 @@ Command Line LVS Rule Values
 ----------------------------
 
     layout_primary                          bcd_counter {-top_cell bcd_counter}
+    layout_path                             $PROJECT/signoff_AbLMF9Aj/bcd_counter.gds
+                                            {-gds
+                                            $PROJECT/signoff_AbLMF9Aj/bcd_counter.gds}
+    layout_format                           GDSII {-gds
+                                            $PROJECT/signoff_AbLMF9Aj/bcd_counter.gds}
+    schematic_primary                       bcd_counter {-source_top_cell bcd_counter}
+    schematic_path                          $PROJECT/pegasus_lvs_bcd/bcd_counter.v
+                                            {-source_verilog
+                                            $PROJECT/pegasus_lvs_bcd/bcd_counter.v}
+    schematic_format                        VERILOG {-source_verilog
+                                            $PROJECT/pegasus_lvs_bcd/bcd_counter.v}
+    schematic_path                          $PDK_DIR/gsclib045_svt_v4.8/gsclib045/cdl/gsclib045.cdl
+                                            {-source_verilog
+                                            $PROJECT/pegasus_lvs_bcd/bcd_counter.v}
+    schematic_format                        CDL {-source_verilog
+                                            $PROJECT/pegasus_lvs_bcd/bcd_counter.v}
 
 LVS Rules Given in the Rules File
 ---------------------------------
 
-    lvs_abort                               -softchk                               no  
-    lvs_abort                               -supply_error                          no  
-    layout_path                             $PROJECT/pegasus_lvs_bcd/bcd_counter.gds.gz
-    layout_format                           gdsii
-    schematic_path                          $PROJECT/pegasus_lvs_bcd/bcd_counter.v
-                                            verilog
-    schematic_path                          /home/user/sitq23ce/LIBS/LIBS/gsclib045/cdl/gsclib045.cdl
-                                            cdl
-    schematic_primary                       bcd_counter
     lvs_netlist                             yes -allow_inconsistent_model
-                                             
-    lvs_ignore_ports                        no  
-    lvs_find_shorts                         no  
-    lvs_break_ambig_max                     32
+
     lvs_filter_option                       AG RC RE RG -source_layout
     lvs_reduce_device                       C ( g45cmim ) -parallel yes ...
-    lvs_expand_cell_on_error                no  
     lvs_check_property                      MN ( g45n1svt ) l l -tolerance 0
     lvs_check_property                      MN ( g45n1svt ) w w -tolerance 0
     lvs_check_property                      MN ( g45n1hvt ) l l -tolerance 0
@@ -213,8 +197,7 @@ LVS Rules Given in the Rules File
     lvs_check_property                      L ( g45inds ) space space -tolerance 0
     lvs_check_property                      L ( g45inds ) nr nr -tolerance 0
     lvs_check_property                      L ( g45inds ) rad rad -tolerance 0
-    lvs_report_file                         bcd_counter.rep
-    lvs_report_max                          50 -mismatched_net_limit 100 
+    lvs_report_file                         bcd_counter.lvsrpt
     lvs_map_device                          M ( g45n1svt ) MN ( g45n1svt ) -source_layout
     lvs_map_device                          M ( g45n1hvt ) MN ( g45n1hvt ) -source_layout
     lvs_map_device                          M ( g45n1lvt ) MN ( g45n1lvt ) -source_layout
@@ -227,39 +210,37 @@ LVS Rules Given in the Rules File
     lvs_map_device                          M ( g45p2svt ) MP ( g45p2svt ) -source_layout
     unit                                    -length u
     input_scale                             2000
-    virtual_connect                         no  -colon
-    virtual_connect                         yes -semicolon_as_colon
-    virtual_connect                         no  -report
-    virtual_connect                         -depth primary
     text_depth                              -primary
 
 Default LVS Rule Values
 -----------------------
 
+    lvs_abort                               -softchk no
+    lvs_abort                               -supply_error no
     lvs_abort                               -check_device_for_property_rule no
     lvs_abort                               -missing_hcell no
     lvs_abort                               -erc_error yes
     lvs_abort                               -inconsistent_reduction yes
     layout_case_sensitive                   no
-    // layout_cpf_file                       
-    // schematic_cpf_file                    
+    // layout_cpf_file
+    // schematic_cpf_file
     schematic_case_sensitive                no
-    schematic_format                        cdl
-    // hcell_file                            
-    // hcell                                 
-    // lvs_exclude_hcell                     
-    // lvs_delete_cell                       
+    // hcell_file
+    // hcell
+    // lvs_exclude_hcell
+    // lvs_gen_hcells
+    // lvs_delete_cell
     lvs_push_devices                        yes
     lvs_push_devices_properties             no
     lvs_netlist                             yes -substrate_comment
     lvs_netlist                             yes -box_contents
     lvs_netlist                             yes -unnamed_box_pins
     lvs_netlist                             yes -properties_comment
-    // lvs_write_netlist                     
-    // lvs_write_netlist_reduced             
-    // lvs_delete_cell_pin                   
-    // lvs_black_box                         
-    // lvs_interposer                        
+    // lvs_write_netlist
+    // lvs_write_netlist_reduced
+    // lvs_delete_cell_pin
+    // lvs_black_box
+    // lvs_interposer
     lvs_spice                               yes -allow_floating_pins
     lvs_spice                               yes -allow_duplicate_subcircuit_names
     lvs_spice                               no  -conditional_ldd
@@ -279,10 +260,14 @@ Default LVS Rule Values
     lvs_spice                               no  -show_neg_param_warning
     lvs_spice                               no  -scale_x_parameters
     lvs_spice                               yes -strict_subckts_order
-    // lvs_spice_option                      
+    lvs_spice                               no  -ignore_higher_include_for_inst_master
+    lvs_spice                               no  -ignore_black_box_connect
+    lvs_spice                               no  -use_last_subckt_def
+    lvs_spice                               no  -compare_empty_cell
+    // lvs_spice_option
     lvs_reverse_wl                          no
-    // lvs_spice_multiplier_name             
-                                             
+    // lvs_spice_multiplier_name
+
     lvs_compare_case                        no
     lvs_cname                               no  -cell
     lvs_cname                               yes -pin
@@ -290,39 +275,43 @@ Default LVS Rule Values
     lvs_cname                               no  -instance
     lvs_non_user_name                       -port "^[0-9]+$"
     lvs_non_user_name                       -net  "^[0-9]+$"
-    // lvs_non_user_name                    -instance 
+    // lvs_non_user_name                    -instance
     lvs_out_of_range_exclude_zero           no
-    // lvs_group_models                      
+    // lvs_group_models
     lvs_strict_subtypes                     no
     lvs_exact_subtypes                      no
     lvs_preserve_box_ports                  no
-    // lvs_cpoint                            
-    // lvs_power_name                        
-    // lvs_ground_name                       
-    // lvs_cell_list                         
-    // lvs_device_type                       
+    // lvs_cpoint
+    // lvs_power_name
+    // lvs_ground_name
+    // lvs_cell_list
+    // lvs_device_type
     lvs_auto_pin_swap                       yes -swap_threshold 4000000
     lvs_swap_non_cpoint_pins                yes
-    // lvs_swap_pins                         
+    // lvs_swap_pins
     lvs_all_cap_pins_swappable              no
     lvs_builtin_device_pin_swap             yes
-    // lvs_join_nets                         
+    // lvs_join_nets
+    lvs_ignore_ports                        no
     lvs_compare_port_names                  no
+    lvs_find_shorts                         no
     lvs_global_sigs_are_ports               yes
     lvs_discard_pins                        no
+    lvs_break_ambig_max                     32
     lvs_filter                              no  -bipolar
     lvs_filter                              no  -capacitors
     lvs_filter                              no  -diodes
     lvs_filter                              no  -mos
     lvs_filter                              no  -resistors
-    // lvs_filter_device                     
+    // lvs_filter_device
+    // lvs_filter_device_keep_net
     lvs_reduction_priority                  -parallel
     lvs_reduce_split_gates                  yes
     lvs_derive_logic                        yes -sram
     lvs_derive_logic                        no  -dram
     lvs_derive_logic                        no  -rom
-    lvs_recognize_gates                     -all  
-    // lvs_recognize_gates_tolerance         
+    lvs_recognize_gates                     -all
+    // lvs_recognize_gates_tolerance
     lvs_reduce                              yes -parallel_bipolar
     lvs_reduce                              yes -parallel_caps
     lvs_reduce                              yes -series_caps
@@ -332,16 +321,19 @@ Default LVS Rule Values
     lvs_reduce                              no  -series_mos
     lvs_reduce                              yes -parallel_resistors
     lvs_reduce                              yes -series_resistors
-    // lvs_reduce_do_not_merge               
+    // lvs_reduce_do_not_merge
     lvs_expand_on_device_climbing           no
     lvs_expand_unbalanced_cells             yes
-    // lvs_check_all_properties_by_name      
-    // lvs_property_map                      
-    // lvs_transfer_property                 
+    lvs_expand_cell_on_error                no
+    // lvs_check_all_properties_by_name
+    // lvs_property_map
+    // lvs_transfer_property
+    lvs_report_max                          50 -mismatched_net_limit 100
     lvs_warn_max                            50
     lvs_inconsistent_reduction_threshold    1000000
-    // lvs_report_opt                        
+    // lvs_report_opt
     lvs_report_units                        yes
+    // lvs_short_equivalent_nodes
     lvs_keep_data                           no
     lvs_keep_source_cells                   no
     lvs_create_match_db                     no
@@ -351,20 +343,22 @@ Default LVS Rule Values
     lvs_verilog_keep_backslash              no
     lvs_verilog_detect_buses                no
     lvs_do_not_normalize                    no
-    // lvs_generic_device                    
+    // lvs_generic_device
     virtual_connect                         no  -colon
     virtual_connect                         yes -semicolon_as_colon
-    // virtual_connect                      -name 
+    virtual_connect                         -depth primary
+    // virtual_connect                      -name
     virtual_connect                         no -report
     virtual_connect                         no -incremental
     lvs_preserve_parameterized_cells        no
     lvs_check_color                         no
-    // lvs_schematic_color_path              
-    // lvs_assign_conflict_layer             
-    // lvs_conflict_layer_check             
+    // lvs_schematic_color_path
+    // lvs_assign_conflict_layer
+    // lvs_conflict_layer_check
     lvs_check_color_label                   no
-    // lvs_preserve_cells                    
+    // lvs_preserve_cells
     port                                    -depth -primary
+    lvs_high_shorts_max                     10000000
 
 Effective LVS Rule Values
 -------------------------
@@ -372,53 +366,51 @@ Effective LVS Rule Values
     lvs_swap_non_cpoint_pins                yes -unbound_pin_threshold 10000
     lvs_filter_option                       AG RC RE RG -source
     lvs_filter_option                       AG RC RE RG -layout
-    virtual_connect                         no  -report
 
 
 ##############################################################################################################
 #
-#                                               CELL COMPARISON                                               
+#                                               CELL COMPARISON
 #
 ##############################################################################################################
 
-                              ##################################################
-                              #                                                #
-                              #       ------->>> $ MISMATCH $ <<<-------       #
-                              #                                                #
-                              #         bcd_counter  <vs>  bcd_counter         #
-                              #                                                #
-                              #            CONNECTIVITY MISMATCHES             #
-                              #                                                #
-                              ##################################################
+                              +------------------------------------------------+
+                              |                                                |
+                              |        ------->>>   MATCH   <<<-------         |
+                              |                                                |
+                              |         bcd_counter  <vs>  bcd_counter         |
+                              |                                                |
+                              |                                                |
+                              +------------------------------------------------+
 
 +===[bcd_counter]=============================================================================================
-|                                                 STATISTICS                                                  
+|                                                 STATISTICS
 +=============================================================================================================
 
 
-                  |     Original      |     Filtered      |      Reduced      |     Unmatched     
-Cell              |   lay   :   sch   |   lay   :   sch   |   lay   :   sch   |   lay   :   sch
-------------------+---------+---------+---------+---------+---------+---------+---------+---------
-MP [4 pins]       |         :         |         :         |         :         |         :         
- MP(G45P1SVT)     |      77 :      77 |      77 :      77 |      40 :      40 |       0 :        0
- MP:ParMos2#1     |       - :       - |       - :       - |       1 :       1 |       0 :        0
- MP:SerMos2#1 .  .|.  .   - :.  .   - |.  .   - :.  .   - |.  .  17 :.  .  17 |.  .   0 :.  .  . 0
- MP:SerMos3#1     |       - :       - |       - :       - |       1 :       1 |       0 :        0
-MN [4 pins]   .  .|.  .  .  :.  .  .  |.  .  .  :.  .  .  |.  .  .  :.  .  .  |.  .  .  :.  .  .  
- MN(G45N1SVT)     |      77 :      77 |      77 :      77 |      38 :      38 |       0 :        0
- MN:ParMos2#1 .  .|.  .   - :.  .   - |.  .   - :.  .   - |.  .   2 :.  .   2 |.  .   0 :.  .  . 0
- MN:SerMos2#1     |       - :       - |       - :       - |      16 :      16 |       0 :        0
- MN:SerMos3#1     |       - :       - |       - :       - |       1 :       1 |       0 :        0
- MN:SerMos4#1     |       - :       - |       - :       - |       1 :       1 |       0 :        0
-------------------+---------+---------+---------+---------+---------+---------+---------+---------
-Total             |     154 :     154 |     154 :     154 |     117 :     117 |       0 :        0
-==================+=========+=========+=========+=========+=========+=========+=========+=========
-Pins              |         :         |         :         |       6 :       6 |       0 :        0
-Nets              |         :         |         :         |     *44 :      42 |      *3 :        1
-==================+=========+=========+=========+=========+=========+=========+=========+=========
+                  |     Original      |     Filtered      |     Reduced
+Cell              |   lay   :   sch   |   lay   :   sch   |   lay   :  sch
+------------------+---------+---------+---------+---------+---------+--------
+MP [4 pins]       |         :         |         :         |         :
+ MP(G45P1SVT)     |      77 :      77 |      77 :      77 |      40 :      40
+ MP:ParMos2#1     |       - :       - |       - :       - |       1 :       1
+ MP:SerMos2#1 .  .|.  .   - :.  .   - |.  .   - :.  .   - |.  .  17 :.  .  17
+ MP:SerMos3#1     |       - :       - |       - :       - |       1 :       1
+MN [4 pins]   .  .|.  .  .  :.  .  .  |.  .  .  :.  .  .  |.  .  .  :.  .  .
+ MN(G45N1SVT)     |      77 :      77 |      77 :      77 |      38 :      38
+ MN:ParMos2#1 .  .|.  .   - :.  .   - |.  .   - :.  .   - |.  .   2 :.  .   2
+ MN:SerMos2#1     |       - :       - |       - :       - |      16 :      16
+ MN:SerMos3#1     |       - :       - |       - :       - |       1 :       1
+ MN:SerMos4#1     |       - :       - |       - :       - |       1 :       1
+------------------+---------+---------+---------+---------+---------+--------
+Total             |     154 :     154 |     154 :     154 |     117 :     117
+==================+=========+=========+=========+=========+=========+========
+Pins              |         :         |         :         |       6 :       6
+Nets              |         :         |         :         |      42 :      42
+==================+=========+=========+=========+=========+=========+========
 
 +===[bcd_counter]=============================================================================================
-|                                           INITIAL CORRESPONDENCES                                           
+|                                           INITIAL CORRESPONDENCES
 +=============================================================================================================
 
 Type     | Name
@@ -426,26 +418,8 @@ Type     | Name
 Pin      | clk q0 q1 q2 q3 rst
 
 
-+===[bcd_counter]=============================================================================================
-|                                              SHORTS AND OPENS                                               
-+=============================================================================================================
-                                           
-                                           
-Layout Net: 4      | Schematic Net: VSS
-===================+================(sao 1)
-Layout Net: 15     |         OPEN
-===================+=======================
-                                           
-                                           
-Layout Net: 9      | Schematic Net: VDD
-===================+================(sao 2)
-Layout Net: 3      |         OPEN
-===================+=======================
-
-
 ##############################################################################################################
 #
-#                                                END OF REPORT                                                
+#                                                END OF REPORT
 #
 ##############################################################################################################
-
